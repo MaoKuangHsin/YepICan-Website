@@ -137,7 +137,12 @@ function trackChapters(){
     }
   };
   if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(update,{threshold:[0,.4,.5,.6,1]});
+    const observer = new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        entry.target.classList.toggle('offscreen',!entry.isIntersecting);
+      }
+      update();
+    },{threshold:[0,.4,.5,.6,1]});
     chapters.forEach(section=>observer.observe(section));
   } else {
     window.addEventListener('scroll',update,{passive:true});

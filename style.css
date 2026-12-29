@@ -123,6 +123,7 @@ small{font-size:12px;color:var(--muted);margin-top:calc(3.4 * var(--unit))}
 @keyframes twinkle{0%{opacity:.08;transform:scale(.32) rotate(-25deg)}100%{opacity:1;transform:scale(1.16) rotate(18deg)}}
 @keyframes pulse{0%{opacity:.8}75%,100%{transform:scale(2.8);opacity:0}}
 @keyframes burst{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.2) rotate(140deg)}}
+.offscreen *,.offscreen *:after{animation-play-state:paused!important}
 .paused *,.paused *:after{animation-play-state:paused!important;transition:none!important}
 .paused .burst{display:none}
 .greeting{z-index:1}
@@ -280,5 +281,19 @@ section{padding:max(71px,calc(env(safe-area-inset-top) + 50px)) 0 max(73px,calc(
   .dust:not(:nth-child(4n)){animation:none;opacity:.55}
   .glimmer,.spark{filter:none}
   .glimmer:nth-child(even){animation:none;opacity:.65}
-  .planet{will-change:transform}
+  /* Keep the large rings still. Only the tiny points of light shimmer. */
+  .halo{animation:none;box-shadow:none}
+  .halo i,.halo i:nth-child(2),.halo i:last-child{transform:none}
+  .halo i:after{top:92.08%;left:23%;margin:-6px;animation:sheen 3.8s ease-in-out infinite alternate}
+  .halo i:nth-child(2):after{content:none}
+  .halo i:last-child:after{top:18.71%;left:89%;animation-delay:-3.3s}
+  /* Attach the closing glow to the page instead of fading two screen-sized
+     overlays at once. The outer edge is transparent between chapters. */
+  .scene:after{content:none}
+  #future:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 50% at center,#fff6fdc4,#ffc4dd38 70%,transparent)}
+  .night #future:before{background:radial-gradient(ellipse 75% 50% at center,#9d39bf50,transparent)}
+  /* Let browser chrome change the space after the last snap point, not
+     the distance between chapters. */
+  #future{scroll-snap-align:start}
+  main:after{content:"";display:block;height:max(0px,calc(100dvh - 100svh))}
 }
