@@ -5,8 +5,7 @@
 body,h1,p{margin:0}
 svg{display:block;flex-shrink:0}
 svg:not(.accent svg){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.follow svg:first-child{stroke:none}
-button,select,a{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{background:none;padding:0}
 :focus-visible,.language:focus-within{outline:3px solid #5322bd;outline-offset:5px}
 .page{position:relative;display:flex;flex-direction:column;isolation:isolate;min-height:100vh;min-height:100svh;overflow:hidden}
@@ -14,14 +13,14 @@ button{background:none;padding:0}
 .sky,.sky:after,#stars{position:absolute;inset:0;pointer-events:none}
 .sky{background:url(assets/sky.webp) no-repeat center / 100% 100%}
 .sky:after{content:"";background:linear-gradient(90deg,#fffefeac 0%,#fffaff96 25%,#fffaff44 44%,transparent 60%),linear-gradient(0deg,#faf5ffa0,transparent 15%)}
-header,footer,.tools,.language,.announcement,.follow,footer button{display:flex;align-items:center}
+header,footer,.tools,.language,.announcement,footer button{display:flex;align-items:center}
 header,footer{justify-content:space-between;margin:0 var(--edge)}
 header{padding-top:max(env(safe-area-inset-top),clamp(21px,3.8vh,55px))}
 .logo{width:clamp(145px,13.2vw,220px);height:auto;margin-left:-.6vw}
 .language,footer button{border-radius:100px;position:relative;justify-content:center;background:#ffffff95;border:1px solid #ffffffad;backdrop-filter:blur(14px);box-shadow:0 2px 7px #47346909;font-weight:700;transition:.25s}
 .language{padding:0 16px;gap:9px;min-height:44px;font-size:15px}
 .language select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px}
-main{margin:auto 0 auto calc(var(--edge) + 2.2vw);padding:46px 0 62px;width:fit-content;max-width:42vw}
+main{margin:auto 0 auto calc(var(--edge) + 2.2vw);padding:40px 0 72px;width:fit-content;max-width:42vw}
 .announcement{color:#6032cc;text-transform:uppercase;letter-spacing:.18em;font-weight:700;font-size:clamp(12px,1vw,16px);gap:13px;padding-left:6px}
 .announcement i{border-radius:50%;height:9px;width:9px;background:#7542f5;box-shadow:0 0 0 5px #8555f51c}
 .announcement i:after{content:"";display:block;border-radius:50%;height:100%;width:100%;box-shadow:0 0 0 1px #8457fa;animation:pulse 2.8s infinite}
@@ -30,8 +29,6 @@ h1{font-size:clamp(60px,min(7.95vw,13.4vh),156px);letter-spacing:-.078em;line-he
 #second{background:linear-gradient(108deg,#8045fe 4%,#5a2ade 95%);background-clip:text;color:transparent}
 .accent svg{position:absolute;bottom:-.068em;right:4%;width:55%;height:.22em;transform:rotate(-2deg)}
 p{font-size:clamp(16px,1.52vw,26px);letter-spacing:-.023em;color:#514a67;line-height:1.6;text-wrap:balance}
-.follow{width:fit-content;gap:12px;font-size:clamp(16px,1.21vw,21px);background:linear-gradient(110deg,#7941f6,#5924d9);color:white;font-weight:700;text-decoration:none;letter-spacing:-.02em;padding:0 1.6em;min-height:3.54em;border-radius:100px;box-shadow:0 12px 28px -8px #592ec379,inset 0 1px 1px #ffffff63;margin-top:clamp(25px,4.2vh,58px);transition:transform .23s,box-shadow .23s}
-.arrow{margin-left:8px;transition:transform .23s}
 footer{padding-bottom:max(env(safe-area-inset-bottom),clamp(20px,3.8vh,48px));font-size:14px;color:#5d5474}
 .tools{position:relative;gap:10px}
 footer button{height:42px;color:#362855}
@@ -53,8 +50,6 @@ footer button{height:42px;color:#362855}
 .paused .burst{display:none}
 @media (hover:hover){
 .language:hover,footer button:hover{background:#fff}
-.follow:hover{transform:translateY(-3px);box-shadow:0 16px 32px -7px #5823d485}
-.follow:hover .arrow{transform:translate(3px,-3px)}
 }
 :root:not(:lang(en)) h1{font-size:min(7.4vw,12vh);line-height:1.2;letter-spacing:-.06em;margin:.26em 0 .5em -.04em}
 :root:not(:lang(en)) .accent svg{right:15%;bottom:-.15em}
@@ -87,10 +82,9 @@ header{padding-top:max(16px,env(safe-area-inset-top))}
 main{margin:calc(var(--art) * .91 - clamp(42px,10.86vw,65px) - max(16px,env(safe-area-inset-top))) auto 0;padding:0 16px;text-align:center;max-width:100%}
 .announcement{justify-content:center;font-size:11px;padding:0;gap:10px}
 .announcement i{height:7px;width:7px}
-h1{font-size:clamp(52px,min(15.7vw,8.7svh),100px);line-height:.97;margin:.24em 0 .45em}
-:root:not(:lang(en)) h1,:root:lang(ja) h1{font-size:clamp(38px,min(12vw,7svh),80px);line-height:1.18;margin:.25em 0 .48em}
+h1{font-size:clamp(52px,min(16.2vw,9svh),100px);line-height:.97;margin:.24em 0 .45em}
+:root:not(:lang(en)) h1,:root:lang(ja) h1{font-size:clamp(38px,min(13vw,7.5svh),80px);line-height:1.18;margin:.25em 0 .48em}
 :root:not(:lang(en)) p,p{font-size:clamp(14px,3.77vw,20px);margin:auto}
-.follow{margin:clamp(19px,3svh,35px) auto 0;min-height:3.32em;font-size:clamp(15px,3.86vw,19px);gap:10px}
 footer{margin-top:auto;padding-top:26px;padding-bottom:max(16px,env(safe-area-inset-bottom));font-size:12px}
 footer button{height:40px;border-color:#eae4fa}
 .motion{width:40px}
@@ -112,12 +106,12 @@ footer button{height:40px;border-color:#eae4fa}
 .sky{background-size:100% 100%;background-position:center}
 }
 @media (max-width:760px),(max-aspect-ratio: 11/10){
-.page{--lift:max(24px,env(safe-area-inset-top));--art:clamp(276px,min(51svh,110vw),695px)}
+.page{--lift:max(24px,env(safe-area-inset-top));--art:clamp(276px,min(56svh,110vw),695px)}
 .scene{height:calc(var(--art) + var(--lift));background:linear-gradient(110deg,#edd8fc,#a9a1f7)}
 .sky{top:var(--lift);width:calc(1.53 * var(--art));left:50%;transform:translateX(-65.5%);background-size:auto 100%;background-position:right;mask-image:linear-gradient(transparent,black 11%),linear-gradient(90deg,transparent,black 40%,black 96%,transparent);mask-composite:intersect}
 .sky:after{background:none}
 .mascot{width:min(67%,var(--art) * .65);left:50%;transform:translateX(-50%);top:25%}
-main{margin-top:calc(var(--art) * .91 + var(--lift) - clamp(42px,10.86vw,65px) - max(16px,env(safe-area-inset-top)))}
+main{margin-top:calc(var(--art) * .91 + clamp(8px,3svh,42px) + var(--lift) - clamp(42px,10.86vw,65px) - max(16px,env(safe-area-inset-top)))}
 }
 @media (max-width:370px),(max-height:700px) and (max-width:760px){
 .page{--lift:max(34px,env(safe-area-inset-top))}
@@ -128,7 +122,6 @@ main{padding:15px 0 20px}
 footer{padding-bottom:12px}
 h1{font-size:min(7vw,12vh)}
 p{font-size:15px}
-.follow{min-height:44px;margin-top:15px;font-size:14px}
 .language{min-height:35px}
 }
 @media (max-width:760px),(max-aspect-ratio:11/10){

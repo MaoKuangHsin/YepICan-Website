@@ -3,21 +3,21 @@ const copy = {
   en: {
     soon:'Coming soon',first:'What if',second:'you could?',
     description:'Every big idea starts with a little “Yep, I can.”',
-    follow:'Follow on LinkedIn',share:'Share',copied:'Link copied!',
+    share:'Share',copied:'Link copied!',
     language:'Language',pause:'Pause animation',play:'Play animation',
     hello:'Say hello to YepICan',greetings:['Yep, I can!', 'You’ve got this!', 'Dream big!']
   },
   'zh-Hant': {
     soon:'即將推出',first:'如果你也',second:'做得到呢？',
     description:'每個大膽的想法，都從一句「這我會！」開始。',
-    follow:'在 LinkedIn 追蹤我們',share:'分享',copied:'已複製連結！',
+    share:'分享',copied:'已複製連結！',
     language:'選擇語言',pause:'暫停動畫',play:'播放動畫',
     hello:'跟 YepICan 打招呼',greetings:['這我會！','你也可以！','一起做大夢！']
   },
   ja: {
     soon:'近日公開',first:'もし、私にも',second:'できたら？',
     description:'大きな夢も、小さな「できる！」から。',
-    follow:'LinkedInでフォロー',share:'シェア',copied:'リンクをコピーしました',
+    share:'シェア',copied:'リンクをコピーしました',
     language:'言語を選択',pause:'アニメーションを停止',play:'アニメーションを再生',
     hello:'YepICanに挨拶する',greetings:['できるよ！','きっと大丈夫！','夢は大きく！']
   }
@@ -43,7 +43,7 @@ function showLanguage(lang){
   document.documentElement.lang = lang;
   document.title = 'YepICan — ' + words.soon;
   $('#languageName').textContent = language.selectedOptions[0].text;
-  for (const key of ['soon','first','second','description','follow','share']) {
+  for (const key of ['soon','first','second','description','share']) {
     $('#'+key).textContent = words[key];
   }
   language.setAttribute('aria-label',words.language);
