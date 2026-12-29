@@ -34,6 +34,11 @@ const copy = {
     hello:'YepICanに挨拶する',greetings:['できるよ！','きっと大丈夫！','夢は大きく！']
   }
 };
+if(!CSS.supports('height','1svh')){
+  const setUnit = () => document.documentElement.style.setProperty('--unit',innerHeight/100+'px');
+  setUnit();
+  window.addEventListener('resize',setUnit);
+}
 const language = $('#language');
 const mascots = document.querySelectorAll('.mascot');
 const chapters = [...document.querySelectorAll('section')];
@@ -103,7 +108,7 @@ function initLanguage(){
   const preferred = navigator.language.split('-')[0];
   const locale = new URL(location.href).searchParams.get('lang');
   const choices = {zh:'zh-Hant','zh-TW':'zh-Hant','zh-Hant':'zh-Hant',ja:'ja',en:'en'};
-  const valid = l => Object.hasOwn(choices,l) ? choices[l] : null;
+  const valid = l => Object.prototype.hasOwnProperty.call(choices,l) ? choices[l] : null;
   showLanguage(valid(locale) || valid(saved) || valid(preferred) || 'en');
 }
 language.addEventListener('change',()=>{
@@ -143,7 +148,7 @@ window.addEventListener('scroll',schedule,{passive:true});
 window.addEventListener('resize',schedule);
 document.fonts.ready.then(schedule);
 function goTo(i){
-  chapters[i].scrollIntoView({block:'start',behavior:paused?'instant':'smooth'});
+  chapters[i].scrollIntoView({block:'start',behavior:paused?'auto':'smooth'});
 }
 $('.next').addEventListener('click',()=>goTo((act+1)%3));
 [...links,$('.home')].forEach((link,i)=>link.addEventListener('click',event=>{
@@ -159,7 +164,9 @@ window.addEventListener('pointermove',event=>{
 initLanguage();
 $('#year').textContent = new Date().getFullYear();
 motion.addEventListener('click',()=>{paused=!paused; updateMotion()});
-reduced.addEventListener('change',e=>{paused=e.matches; updateMotion()});
+const onMotionChange = e=>{paused=e.matches; updateMotion()};
+if(reduced.addEventListener) reduced.addEventListener("change",onMotionChange);
+else reduced.addListener(onMotionChange);
 for (const [x,y,size] of [[44,22,15],[49,35,21],[52,21,11],[88,19,28],[92,27,13],[94,53,19],[86,64,21],[46,68,18],[56,77,11],[68,14,12],[97,44,9],[76,83,10],[25,28,9],[12,67,16],[18,39,13],[30,73,20]]){
   const star = document.createElement('i');
   star.className = 'glimmer';
