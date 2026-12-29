@@ -30,7 +30,7 @@ button,select,a{padding:0;background:none;color:inherit;cursor:pointer;touch-act
 .night .scene:before{background:linear-gradient(145deg,#502bad66,#10235baa)}
 .night .scene:after{background:radial-gradient(ellipse at 50% 64%,#9d39bf50,transparent 62%)}
 #stars{z-index:2;transform:translate(calc(var(--x) * -1.5),calc(var(--y) * -1.5));transition:transform 1s ease-out;inset:-3%}
-header,footer,.controls,.tools,.language,footer button,.theme,nav,nav a,.announcement,.next{display:flex;align-items:center}
+header,footer,.controls,.tools,.language,footer button,.linkedin,.theme,nav,nav a,.announcement,.next{display:flex;align-items:center}
 header,footer{position:fixed;z-index:6;left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));justify-content:space-between;pointer-events:none}
 header>* ,footer>*{pointer-events:auto}
 header{top:max(env(safe-area-inset-top),clamp(18px,calc(3.4 * var(--unit)),48px))}
@@ -39,8 +39,8 @@ header{top:max(env(safe-area-inset-top),clamp(18px,calc(3.4 * var(--unit)),48px)
 .night .logo{filter:brightness(0) invert(1)}
 .night .home:before{content:"";position:absolute;z-index:1;inset:0 67% 0 -.6vw;background:url(assets/yepican.webp) left center / auto 100% no-repeat}
 .controls,.tools{gap:10px}
-.language,footer .tools button,.theme{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);border-radius:100px;height:44px;justify-content:center;position:relative;box-shadow:0 3px 14px #42326609;transition:transform .23s,background .3s}
-.theme,.motion{width:44px}
+.language,footer .tools :is(button,.linkedin),.theme{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(14px);border-radius:100px;height:44px;justify-content:center;position:relative;box-shadow:0 3px 14px #42326609;transition:transform .23s,background .3s}
+.theme,.motion,.linkedin{width:44px}
 .sun,.night .moon{display:none}
 .night .sun{display:block}
 .language{padding:0 16px;gap:9px;font-weight:700;font-size:15px}
@@ -56,6 +56,8 @@ nav span:last-child{margin-left:10px;opacity:.7}
 .next svg{animation:hint 2.4s infinite;color:var(--violet)}
 [data-act="2"] .next svg{rotate:180deg}
 .tools{position:relative}
+.linkedin{color:#0a66c2}
+.night .linkedin{color:#addbff}
 .share{padding:0 15px;gap:9px}
 .notice{position:absolute;right:0;bottom:calc(100% + 12px);padding:11px 16px;border-radius:16px;background:var(--glass);backdrop-filter:blur(24px);width:max-content;max-width:80vw;overflow-wrap:anywhere;box-shadow:0 6px 20px #34297418}
 .notice:empty{display:none}
@@ -153,8 +155,8 @@ small{font-size:12px;color:var(--muted);margin-top:calc(3.4 * var(--unit))}
 .paused .eye,.paused #start .words,.paused #start .art,.paused #start .accent svg{animation:none!important}
 .paused .streak{display:none}
 @media (hover:hover){
-.theme:hover,.tools button:hover,.language:hover{transform:translateY(-2px);background:#fffd}
-.night .theme:hover,.night .tools button:hover,.night .language:hover{background:#543f82}
+.theme:hover,.tools :is(button,.linkedin):hover,.language:hover{transform:translateY(-2px);background:#fffd}
+.night .theme:hover,.night .tools :is(button,.linkedin):hover,.night .language:hover{background:#543f82}
 nav a:hover:after{opacity:.9}
 .next:hover{color:var(--violet)}
 }
@@ -186,8 +188,8 @@ p,:root:not(:lang(en)) p{margin:clamp(22px,calc(3.2 * var(--unit)),48px) auto 0;
 .logo{width:clamp(110px,31vw,144px)}
 .language{padding:0 11px;gap:6px;font-size:13px}
 .language svg:first-child{width:16px}
-.language,.theme,footer .tools button{height:40px}
-.theme,.motion{width:40px}
+.language,.theme,footer .tools :is(button,.linkedin){height:40px}
+.theme,.motion,.linkedin{width:40px}
 .tools,.controls{gap:6px}
 .share{padding:0;width:40px}
 #share{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -198,7 +200,12 @@ nav span{display:none}
 footer{bottom:max(env(safe-area-inset-bottom),18px)}
 header{top:max(env(safe-area-inset-top),15px)}
 }
+@media(max-width:460px){
+  .next{position:static;transform:none}
+}
 @media(max-width:365px){
+.tools{gap:4px}
+.tools :is(.share,.motion,.linkedin){width:36px;height:36px}
 .page{--edge:3.5vw}
 .language{padding:0 8px}
 nav a{width:22px}
@@ -210,8 +217,8 @@ header{top:max(10px,env(safe-area-inset-top))}
 footer{bottom:max(10px,env(safe-area-inset-bottom))}
 .frame{width:min(85vw,calc(100vw - env(safe-area-inset-left) - env(safe-area-inset-right) - 40px))}
 .logo{width:116px}
-.language,footer .tools button,.theme{height:37px}
-.motion,.theme{width:37px}
+.language,footer .tools :is(button,.linkedin),.theme{height:37px}
+.motion,.theme,.linkedin{width:37px}
 .art{width:min(39vw,calc(65 * var(--unit)),calc(100 * var(--unit) - 128px))}
 p,:root:not(:lang(en)) p{font-size:clamp(12px,1.65vw,16px);margin-top:22px}
 #spark h2{font-size:5.6vw}

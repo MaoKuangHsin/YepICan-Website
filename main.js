@@ -7,7 +7,7 @@ const copy = {
     theme:['Night mode','Day mode'],chapters:'Chapters',scroll:['Scroll to explore','Keep going','Back to top'],
     soon:'Coming soon',first:'What if',second:'you could?',
     description:'Every big idea starts with a little “Yep, I can.”',
-    share:'Share',copied:'Link copied!',
+    linkedin:'YepICan on LinkedIn (opens in a new tab)',share:'Share',copied:'Link copied!',
     language:'Language',pause:'Pause animation',play:'Play animation',
     hello:'Say hello to YepICan',greetings:['Yep, I can!', 'You’ve got this!', 'Dream big!']
   },
@@ -18,7 +18,7 @@ const copy = {
     theme:['切換至夜間模式','切換至日間模式'],chapters:'章節',scroll:['往下探索','繼續往下','回到頂端'],
     soon:'即將推出',first:'如果你也',second:'做得到呢？',
     description:'每個大膽的想法，都從一句「這我會！」開始。',
-    share:'分享',copied:'已複製連結！',
+    linkedin:'YepICan 的 LinkedIn 公司頁（另開分頁）',share:'分享',copied:'已複製連結！',
     language:'選擇語言',pause:'暫停動畫',play:'播放動畫',
     hello:'跟 YepICan 打招呼',greetings:['這我會！','你也可以！','一起做大夢！']
   },
@@ -29,7 +29,7 @@ const copy = {
     theme:['夜間モード','昼間モード'],chapters:'チャプター',scroll:['スクロール','次へ','トップに戻る'],
     soon:'近日公開',first:'もし、私にも',second:'できたら？',
     description:'大きな夢も、小さな「できる！」から。',
-    share:'シェア',copied:'リンクをコピーしました',
+    linkedin:'YepICan の LinkedIn ページ（新しいタブで開く）',share:'シェア',copied:'リンクをコピーしました',
     language:'言語を選択',pause:'アニメーションを停止',play:'アニメーションを再生',
     hello:'YepICanに挨拶する',greetings:['できるよ！','きっと大丈夫！','夢は大きく！']
   }
@@ -93,6 +93,8 @@ function showLanguage(lang){
     $('#'+key).textContent = words[key];
   }
   language.setAttribute('aria-label',words.language);
+  $('.linkedin').setAttribute('aria-label', words.linkedin);
+  $('.linkedin').title = words.linkedin;
   mascots.forEach(mascot=>mascot.setAttribute('aria-label',words.hello));
   $('nav').setAttribute('aria-label',words.chapters);
   paintTheme();
