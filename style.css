@@ -91,7 +91,8 @@ p{font-size:clamp(16px,1.54vw,26px);letter-spacing:-.02em;color:var(--muted);lin
 .back{clip-path:inset(-10% -10% 49%)}
 .front{clip-path:inset(50% -10% -20%);border-top-color:transparent}
 .front i{position:absolute;top:89.3%;left:78%;width:10px;height:10px;background:#fffbeb;border-radius:50%;box-shadow:0 0 8px 3px #ffb432;animation:twinkle 2s ease-in-out infinite alternate}
-.planet{animation-duration:7.5s;filter:drop-shadow(0 26px 24px #71337f25)}
+.planet{animation-duration:7.5s}
+@media (hover:hover) and (pointer:fine){.planet{filter:drop-shadow(0 26px 24px #71337f25)}}
 #future .frame{flex-direction:column;text-align:center}
 #future .words{width:100%}
 #future .art{width:min(16vw,calc(23 * var(--unit)),262px);margin:0 auto calc(2.4 * var(--unit))}
@@ -151,7 +152,7 @@ small{font-size:12px;color:var(--muted);margin-top:calc(3.4 * var(--unit))}
 #start .art{animation:rise 1s .16s backwards}
 #start .accent svg{animation:draw .68s .48s backwards}
 }
-.paused .frame,.paused .art,.paused .words{opacity:1!important;translate:none!important}
+.paused .art{translate:none!important}
 .paused .eye,.paused #start .words,.paused #start .art,.paused #start .accent svg{animation:none!important}
 .paused .streak{display:none}
 @media (hover:hover){
@@ -269,4 +270,15 @@ section{padding:max(71px,calc(env(safe-area-inset-top) + 50px)) 0 max(73px,calc(
   #promise{font-size:calc(9 * var(--unit))}
   #future .frame{gap:0}
   #future .announcement{font-size:10px}
+}
+
+/* Safari's address bar can resize the viewport mid-swipe. Keep the chapter
+   spacing stable and allow the browser to settle each swipe natively. */
+@media (pointer:coarse){
+  section{min-height:calc(100 * var(--unit));scroll-snap-align:center;scroll-snap-stop:always}
+  .language,footer .tools :is(button,.linkedin),.theme{backdrop-filter:none}
+  .dust:not(:nth-child(4n)){animation:none;opacity:.55}
+  .glimmer,.spark{filter:none}
+  .glimmer:nth-child(even){animation:none;opacity:.65}
+  .planet{will-change:transform}
 }

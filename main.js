@@ -72,7 +72,6 @@ function updateChapters(){
   links.forEach((link,i)=>{
     if(i===act)link.setAttribute('aria-current','step');
     else link.removeAttribute('aria-current');
-    link.setAttribute('aria-label',(i+1)+' · '+chapters[i].querySelector('h1,h2').innerText.replace(/\s+/g,' '));
   });
 }
 function updateMotion(){
@@ -81,7 +80,6 @@ function updateMotion(){
   motion.querySelector('path').setAttribute('d',paused ? 'M7 4L19 12L7 20Z' : 'M8 5v14M16 5v14');
   page.classList.toggle('paused',paused);
   if (paused) {page.style.removeProperty('--x');page.style.removeProperty('--y')}
-  redraw();
 }
 function showLanguage(lang){
   words = copy[lang];
@@ -97,6 +95,8 @@ function showLanguage(lang){
   $('.linkedin').title = words.linkedin;
   mascots.forEach(mascot=>mascot.setAttribute('aria-label',words.hello));
   $('nav').setAttribute('aria-label',words.chapters);
+  const titles = [[words.first,words.second],[words.power1,words.power2],[words.future1,words.future2]];
+  links.forEach((link,i)=>link.setAttribute('aria-label',(i+1)+' · '+titles[i].join(lang==='en'?' ':'')));
   paintTheme();
   updateChapters();
   notice.textContent = '';
@@ -122,33 +122,30 @@ language.addEventListener('change',()=>{
     history.replaceState(null,'',url);
   }
 });
-function redraw(){
-  const middle = innerHeight/2;
-  let closest=Infinity, active=0;
-  const offsets=chapters.map(section=>{
-    const rect=section.getBoundingClientRect();
-    return (rect.top+rect.height/2-middle)/rect.height;
-  });
-  offsets.forEach((offset,i)=>{
-    if(Math.abs(offset)<closest){closest=Math.abs(offset);active=i}
-    const frame=chapters[i].querySelector('.frame');
-    const fraction=Math.min(1,Math.abs(offset));
-    frame.style.opacity=paused?1:Math.max(.04,1-Math.max(0,fraction-.13)*1.48);
-    frame.style.translate=paused?'none':'0 '+(-offset*12)+'svh';
-    frame.querySelector('.words').style.translate=paused?'none':'0 '+(offset*7)+'svh';
-  });
-  if(active!==act){act=active;updateChapters()}
-}
-let scheduled=false;
-function schedule(){
-  if(!scheduled){
-    requestAnimationFrame(()=>{redraw();scheduled=false});
-    scheduled=true;
+// Let the browser scroll the text and artwork together. Only update the
+// fixed navigation when a different chapter passes the viewport center.
+function trackChapters(){
+  const update = () => {
+    const center = innerHeight / 2;
+    const index = chapters.findIndex(section => {
+      const {top,bottom} = section.getBoundingClientRect();
+      return top <= center && bottom > center;
+    });
+    if(index >= 0 && index !== act){
+      act = index;
+      updateChapters();
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(update,{threshold:[0,.4,.5,.6,1]});
+    chapters.forEach(section=>observer.observe(section));
+  } else {
+    window.addEventListener('scroll',update,{passive:true});
   }
+  window.addEventListener('resize',update,{passive:true});
+  window.addEventListener('pageshow',update);
+  update();
 }
-window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',schedule);
-document.fonts.ready.then(schedule);
 function goTo(i){
   chapters[i].scrollIntoView({block:'start',behavior:paused?'auto':'smooth'});
 }
@@ -164,6 +161,9 @@ window.addEventListener('pointermove',event=>{
   page.style.setProperty('--y',(event.clientY/innerHeight-.5)*19+'px');
 },{passive:true});
 initLanguage();
+trackChapters();
+const planet = $('.planet');
+if(planet.decode) planet.decode().catch(()=>{}); // The img still loads normally on a decode failure.
 $('#year').textContent = new Date().getFullYear();
 motion.addEventListener('click',()=>{paused=!paused; updateMotion()});
 const onMotionChange = e=>{paused=e.matches; updateMotion()};
@@ -175,7 +175,8 @@ for (const [x,y,size] of [[44,22,15],[49,35,21],[52,21,11],[88,19,28],[92,27,13]
   star.style.cssText = 'left:'+x+'%;top:'+y+'%;--size:'+size+'px;--speed:'+(1.1+Math.random()*2.3)+'s;animation-delay:-'+Math.random()*4+'s';
   $('#stars').append(star);
 }
-for(let i=0;i<86;i++){
+const dustCount = matchMedia('(pointer:coarse)').matches ? 44 : 86;
+for(let i=0;i<dustCount;i++){
   const speck=document.createElement('i');
   speck.className='dust';
   const width=1+Math.random()*2.5;
