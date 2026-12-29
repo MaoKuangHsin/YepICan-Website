@@ -41,6 +41,8 @@ if(!CSS.supports('height','1svh')){
 }
 const language = $('#language');
 const mascots = document.querySelectorAll('.mascot');
+const story = $('main');
+const touchStory = matchMedia('(pointer:coarse)');
 const chapters = [...document.querySelectorAll('section')];
 const links = [...document.querySelectorAll('nav a')];
 const theme = $('.theme');
@@ -126,7 +128,7 @@ language.addEventListener('change',()=>{
 // fixed navigation when a different chapter passes the viewport center.
 function trackChapters(){
   const update = () => {
-    const center = innerHeight / 2;
+    const center = (touchStory.matches ? story.clientHeight : innerHeight) / 2;
     const index = chapters.findIndex(section => {
       const {top,bottom} = section.getBoundingClientRect();
       return top <= center && bottom > center;
@@ -146,13 +148,19 @@ function trackChapters(){
     chapters.forEach(section=>observer.observe(section));
   } else {
     window.addEventListener('scroll',update,{passive:true});
+    story.addEventListener('scroll',update,{passive:true});
   }
   window.addEventListener('resize',update,{passive:true});
   window.addEventListener('pageshow',update);
   update();
 }
 function goTo(i){
-  chapters[i].scrollIntoView({block:'start',behavior:paused?'auto':'smooth'});
+  const behavior = paused ? 'auto' : 'smooth';
+  if(touchStory.matches){
+    story.scrollTo({top:chapters[i].offsetTop,behavior});
+  }else{
+    chapters[i].scrollIntoView({block:'start',behavior});
+  }
 }
 $('.next').addEventListener('click',()=>goTo((act+1)%3));
 [...links,$('.home')].forEach((link,i)=>link.addEventListener('click',event=>{
@@ -180,7 +188,7 @@ for (const [x,y,size] of [[44,22,15],[49,35,21],[52,21,11],[88,19,28],[92,27,13]
   star.style.cssText = 'left:'+x+'%;top:'+y+'%;--size:'+size+'px;--speed:'+(1.1+Math.random()*2.3)+'s;animation-delay:-'+Math.random()*4+'s';
   $('#stars').append(star);
 }
-const dustCount = matchMedia('(pointer:coarse)').matches ? 44 : 86;
+const dustCount = touchStory.matches ? 44 : 86;
 for(let i=0;i<dustCount;i++){
   const speck=document.createElement('i');
   speck.className='dust';

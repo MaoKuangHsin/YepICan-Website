@@ -106,11 +106,12 @@ p{font-size:clamp(16px,1.54vw,26px);letter-spacing:-.02em;color:var(--muted);lin
 .announcement i{border-radius:50%;height:9px;width:9px;background:currentColor;box-shadow:0 0 0 5px #8555f51c;animation:twinkle 1.6s infinite alternate}
 small{font-size:12px;color:var(--muted);margin-top:calc(3.4 * var(--unit))}
 .halo,.halo i{position:absolute;pointer-events:none;border-radius:50%;border:1px solid #fff9}
-.halo{width:min(58vw,calc(88 * var(--unit)));aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 90px #ffe6c666;animation:spin 64s linear infinite}
+.halo{width:min(58vw,calc(88 * var(--unit)));aspect-ratio:1;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 42px #ffe6c644}
 .halo i{inset:-14%}
 .halo i:nth-child(2){inset:-28%;opacity:.6}
 .halo i:last-child{inset:9%;opacity:.65}
 .halo i:after{content:'';position:absolute;width:13px;height:13px;background:radial-gradient(circle at 36% 32%,white,#ffbd48 42%,#e58019);box-shadow:0 0 15px white;border-radius:50%;top:50%;left:-6px}
+.halo i:after{animation:sheen 3.8s ease-in-out infinite alternate}
 .halo i:nth-child(2){transform:rotate(136deg)}
 .halo i:last-child{transform:rotate(212deg)}
 .night .halo,.night .halo i{border-color:#e7dcff40;box-shadow:none}
@@ -139,7 +140,7 @@ small{font-size:12px;color:var(--muted);margin-top:calc(3.4 * var(--unit))}
 .streak{position:absolute;top:12%;right:12%;width:17vw;height:2px;background:linear-gradient(90deg,#fff,transparent);transform-origin:left;animation:shoot 12s linear infinite;z-index:3;opacity:0}
 .streak.late{top:4%;right:46%;animation-delay:-5s}
 @keyframes drift{from{transform:translate(-1.6%,1%)}to{transform:translate(2.2%,-1.2%)}}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
 @keyframes float{0%,100%{transform:translateY(1%)}50%{transform:translateY(-2.7%)}}
 @keyframes blink{0%,38%,41.5%,78%,81.5%,100%{scale:1}39.8%,79.7%{scale:1 .045}}
 @keyframes breathe{0%,100%{opacity:.95;transform:scale(1)}50%{opacity:.55;transform:scale(.84)}}
@@ -273,27 +274,34 @@ section{padding:max(71px,calc(env(safe-area-inset-top) + 50px)) 0 max(73px,calc(
   #future .announcement{font-size:10px}
 }
 
-/* Safari's address bar can resize the viewport mid-swipe. Keep the chapter
-   spacing stable and allow the browser to settle each swipe natively. */
+/* On touchscreens all three snap points live inside a single native scroll
+   area. The last panel ends exactly at the end of the scroll range. */
 @media (pointer:coarse){
-  section{min-height:calc(100 * var(--unit));scroll-snap-align:center;scroll-snap-stop:always}
+  :root,body{overflow:hidden;overscroll-behavior-y:none;scroll-snap-type:none}
+  main{position:fixed;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:none;
+       scroll-snap-type:y mandatory;scrollbar-width:none}
+  section{min-height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .page[data-act] #stars{mask-image:none}
+  .scene:before,.scene:after{content:none}
+  #spark{background:radial-gradient(ellipse 86% 50% at center,#f6ebff93,transparent)}
+  .night #spark{background:radial-gradient(ellipse 86% 50% at center,#37258565,transparent)}
+  .sky{animation:none}
+  .night .sky{filter:none}
+  .night .tint{background:radial-gradient(ellipse at 73% 47%,#6951fd38,transparent 49%),linear-gradient(#08052af7,#191043de 60%,#21104cc7)}
+  .dust{animation:none;opacity:.5}
+  .glimmer{width:min(15px,var(--size))}
+  .glimmer:nth-child(n+10){display:none}
   .language,footer .tools :is(button,.linkedin),.theme{backdrop-filter:none}
-  .dust:not(:nth-child(4n)){animation:none;opacity:.55}
   .glimmer,.spark{filter:none}
   .glimmer:nth-child(even){animation:none;opacity:.65}
   /* Keep the large rings still. Only the tiny points of light shimmer. */
-  .halo{animation:none;box-shadow:none}
+  .halo{box-shadow:none}
   .halo i,.halo i:nth-child(2),.halo i:last-child{transform:none}
-  .halo i:after{top:92.08%;left:23%;margin:-6px;animation:sheen 3.8s ease-in-out infinite alternate}
+  .halo i:after{top:92.08%;left:23%;margin:-6px}
   .halo i:nth-child(2):after{content:none}
   .halo i:last-child:after{top:18.71%;left:89%;animation-delay:-3.3s}
   /* Attach the closing glow to the page instead of fading two screen-sized
      overlays at once. The outer edge is transparent between chapters. */
-  .scene:after{content:none}
   #future:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 50% at center,#fff6fdc4,#ffc4dd38 70%,transparent)}
   .night #future:before{background:radial-gradient(ellipse 75% 50% at center,#9d39bf50,transparent)}
-  /* Let browser chrome change the space after the last snap point, not
-     the distance between chapters. */
-  #future{scroll-snap-align:start}
-  main:after{content:"";display:block;height:max(0px,calc(100dvh - 100svh))}
 }
