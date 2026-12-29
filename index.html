@@ -17,18 +17,27 @@
 <meta property="og:image:alt" content="YepICan’s purple mascot and a golden star floating above the clouds.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
-<link rel="preload" href="assets/sky.webp" as="image">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" href="assets/buddy.webp" as="image">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-<div class="page">
-  <div class="scene">
-    <div class="sky"></div>
-    <div id="stars" aria-hidden="true"></div>
-    <button class="mascot" type="button" aria-label="Say hello to YepICan"><span role="status" class="greeting"></span></button>
+<div class="page" data-act="0">
+  <div class="scene" aria-hidden="true">
+    <div class="sky"></div><div class="tint"></div>
+    <div id="stars"></div>
+    <i class="streak"></i><i class="streak late"></i>
   </div>
   <header>
+    <a href="#start" class="home">
     <img class="logo" width="1644" height="576" alt="YepICan" src="assets/yepican.webp">
+    </a>
+    <div class="controls">
+      <button class="theme" type="button" aria-label="Night mode">
+        <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+          <path class="moon" d="M21 14A9.3 9.3 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/>
+          <g class="sun"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5M4.2 19.8l1.5-1.5M18.3 5.7l1.5-1.5"/></g>
+        </svg>
+      </button>
     <label class="language">
       <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4.1" ry="9.4"/><path d="M3 12h18"/></svg>
       <span id="languageName">English</span>
@@ -39,14 +48,62 @@
         <option lang="ja" value="ja">日本語</option>
       </select>
     </label>
+    </div>
   </header>
   <main>
-    <div class="announcement"><i></i><span id="soon">Coming soon</span></div>
-    <h1><span id="first">What if</span><br><span class="accent"><span id="second">you could?</span><svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbe33" d="M1 20Q83 -5 207 3Q250 4 291 14Q301 18 294 19Q162 0 7 25Q-2 27 1 20Z"/><path fill="#ffca49" d="M88 21Q180 3 268 18Q273 21 268 21Q179 13 90 24Z"/></svg></span></h1>
-    <p id="description">Every big idea starts with a little “Yep, I can.”</p>
+    <section id="start" aria-labelledby="intro">
+      <div class="frame">
+        <div class="words">
+          <h1 id="intro"><span id="first">What if</span><br><span class="accent"><span id="second">you could?</span><svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbe33" d="M1 20Q83 -5 207 3Q250 4 291 14Q301 18 294 19Q162 0 7 25Q-2 27 1 20Z"/><path fill="#ffca49" d="M88 21Q180 3 268 18Q273 21 268 21Q179 13 90 24Z"/></svg></span></h1>
+          <p id="description">Every big idea starts with a little “Yep, I can.”</p>
+        </div>
+        <div class="art">
+          <div class="shadow"></div>
+          <div class="orbit back"></div>
+          <button type="button" class="mascot" aria-label="Say hello to YepICan">
+          <span class="fur"><img width="1254" height="1254" src="assets/buddy.webp" alt="" draggable="false">
+          <i class="eye left"></i><i class="eye right"></i></span>
+          <span class="greeting" role="status"></span>
+        </button>
+          <div class="orbit front"><i></i></div>
+          <i class="spark a"></i><i class="spark b"></i><i class="spark c"></i>
+        </div>
+      </div>
+    </section>
+    <section id="spark" aria-labelledby="power">
+      <div class="frame">
+        <div class="art">
+          <img class="planet" src="assets/planet.webp" width="1254" height="1254" alt="" draggable="false">
+          <i class="spark a"></i><i class="spark b"></i><i class="spark c"></i>
+        </div>
+        <div class="words">
+          <h2 id="power"><span id="power1">Everyone has</span><br><span class="accent"><span id="power2">a superpower.</span><svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbe33" d="M1 20Q83 -5 207 3Q250 4 291 14Q301 18 294 19Q162 0 7 25Q-2 27 1 20Z"/><path fill="#ffca49" d="M88 21Q180 3 268 18Q273 21 268 21Q179 13 90 24Z"/></svg></span></h2>
+          <p id="detail">What feels easy to you might make someone else ask, “How did you do that?”</p>
+        </div>
+      </div>
+    </section>
+    <section id="future" aria-labelledby="promise">
+      <div class="frame">
+        <div class="halo" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="art"><button type="button" class="mascot" aria-label="Say hello to YepICan">
+          <span class="fur"><img width="1254" height="1254" src="assets/buddy.webp" alt="" draggable="false">
+          <i class="eye left"></i><i class="eye right"></i></span>
+          <span class="greeting" role="status"></span>
+        </button><i class="spark a"></i><i class="spark b"></i></div>
+        <div class="words">
+          <h2 id="promise"><span id="future1">The future starts with</span><br><span class="accent"><span id="future2">“Yep, I can.”</span><svg viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffbe33" d="M1 20Q83 -5 207 3Q250 4 291 14Q301 18 294 19Q162 0 7 25Q-2 27 1 20Z"/><path fill="#ffca49" d="M88 21Q180 3 268 18Q273 21 268 21Q179 13 90 24Z"/></svg></span></h2>
+          <div class="announcement"><i></i><span id="soon">Coming soon</span></div>
+        </div>
+        <small>© <span id="year">2026</span> YepICan</small>
+      </div>
+    </section>
   </main>
   <footer>
-    <span>© <span id="year">2026</span> YepICan</span>
+    <nav aria-label="Chapters"><span id="counter">01</span>
+      <a href="#start" aria-current="step" aria-label="01"></a><a href="#spark" aria-label="02"></a><a href="#future" aria-label="03"></a>
+      <span>03</span>
+    </nav>
+    <button class="next" type="button"><span id="nextLabel">Scroll to explore</span><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></button>
     <div class="tools">
       <button class="motion" type="button" aria-label="Pause animation">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg>
@@ -59,6 +116,6 @@
     </div>
   </footer>
 </div>
-<script src="main.js?v=2"></script>
+<script src="main.js?v=3"></script>
 </body>
 </html>

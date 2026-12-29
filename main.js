@@ -1,6 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const copy = {
   en: {
+    power1:'Everyone has',power2:'a superpower.',
+    detail:'What feels easy to you might make someone else ask, “How did you do that?”',
+    future1:'The future starts with',future2:'“Yep, I can.”',
+    theme:['Night mode','Day mode'],chapters:'Chapters',scroll:['Scroll to explore','Keep going','Back to top'],
     soon:'Coming soon',first:'What if',second:'you could?',
     description:'Every big idea starts with a little “Yep, I can.”',
     share:'Share',copied:'Link copied!',
@@ -8,6 +12,10 @@ const copy = {
     hello:'Say hello to YepICan',greetings:['Yep, I can!', 'You’ve got this!', 'Dream big!']
   },
   'zh-Hant': {
+    power1:'每個人都有',power2:'自己的超能力。',
+    detail:'你覺得「這很簡單」，別人卻想問「你怎麼做到的？」',
+    future1:'未來，從一句話開始',future2:'「這我會！」',
+    theme:['切換至夜間模式','切換至日間模式'],chapters:'章節',scroll:['往下探索','繼續往下','回到頂端'],
     soon:'即將推出',first:'如果你也',second:'做得到呢？',
     description:'每個大膽的想法，都從一句「這我會！」開始。',
     share:'分享',copied:'已複製連結！',
@@ -15,6 +23,10 @@ const copy = {
     hello:'跟 YepICan 打招呼',greetings:['這我會！','你也可以！','一起做大夢！']
   },
   ja: {
+    power1:'誰にでもある、',power2:'自分だけの力。',
+    detail:'あなたの「当たり前」が、誰かの「どうやったの？」になる。',
+    future1:'未来をひらく、ひと言。',future2:'「できる！」',
+    theme:['夜間モード','昼間モード'],chapters:'チャプター',scroll:['スクロール','次へ','トップに戻る'],
     soon:'近日公開',first:'もし、私にも',second:'できたら？',
     description:'大きな夢も、小さな「できる！」から。',
     share:'シェア',copied:'リンクをコピーしました',
@@ -23,19 +35,48 @@ const copy = {
   }
 };
 const language = $('#language');
-const mascot = $('.mascot');
+const mascots = document.querySelectorAll('.mascot');
+const chapters = [...document.querySelectorAll('section')];
+const links = [...document.querySelectorAll('nav a')];
+const theme = $('.theme');
 const page = $('.page');
 const motion = $('.motion');
-const greeting = $('.greeting');
+
 const notice = $('.notice');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let paused = reduced.matches;
 let words, greetingTimer, noticeTimer, step = 0;
+let act = 0;
+let dark = false;
+try { dark = localStorage.getItem('yepican.theme') === 'night'; } catch {}
+function paintTheme(){
+  page.classList.toggle('night',dark);
+  $('meta[name="theme-color"]').content=dark?'#17113d':'#f6f2ff';
+  theme.setAttribute('aria-label',words.theme[Number(dark)]);
+  theme.title = words.theme[Number(dark)];
+}
+theme.addEventListener('click',()=>{
+  dark=!dark;
+  paintTheme();
+  try {localStorage.setItem('yepican.theme',dark?'night':'day')} catch {}
+});
+function updateChapters(){
+  page.dataset.act = act;
+  $('#counter').textContent='0'+(act+1);
+  $('#nextLabel').textContent=words.scroll[act];
+  links.forEach((link,i)=>{
+    if(i===act)link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+    link.setAttribute('aria-label',(i+1)+' · '+chapters[i].querySelector('h1,h2').innerText.replace(/\s+/g,' '));
+  });
+}
 function updateMotion(){
   motion.setAttribute('aria-label',paused ? words.play : words.pause);
   motion.title = motion.getAttribute('aria-label');
   motion.querySelector('path').setAttribute('d',paused ? 'M7 4L19 12L7 20Z' : 'M8 5v14M16 5v14');
   page.classList.toggle('paused',paused);
+  if (paused) {page.style.removeProperty('--x');page.style.removeProperty('--y')}
+  redraw();
 }
 function showLanguage(lang){
   words = copy[lang];
@@ -43,13 +84,16 @@ function showLanguage(lang){
   document.documentElement.lang = lang;
   document.title = 'YepICan — ' + words.soon;
   $('#languageName').textContent = language.selectedOptions[0].text;
-  for (const key of ['soon','first','second','description','share']) {
+  for (const key of ['soon','first','second','description','power1','power2','detail','future1','future2','share']) {
     $('#'+key).textContent = words[key];
   }
   language.setAttribute('aria-label',words.language);
-  mascot.setAttribute('aria-label',words.hello);
+  mascots.forEach(mascot=>mascot.setAttribute('aria-label',words.hello));
+  $('nav').setAttribute('aria-label',words.chapters);
+  paintTheme();
+  updateChapters();
   notice.textContent = '';
-  greeting.classList.remove('show');
+  document.querySelectorAll('.greeting').forEach(el=>el.classList.remove('show'));
   step = 0;
   updateMotion();
 }
@@ -71,6 +115,47 @@ language.addEventListener('change',()=>{
     history.replaceState(null,'',url);
   }
 });
+function redraw(){
+  const middle = innerHeight/2;
+  let closest=Infinity, active=0;
+  const offsets=chapters.map(section=>{
+    const rect=section.getBoundingClientRect();
+    return (rect.top+rect.height/2-middle)/rect.height;
+  });
+  offsets.forEach((offset,i)=>{
+    if(Math.abs(offset)<closest){closest=Math.abs(offset);active=i}
+    const frame=chapters[i].querySelector('.frame');
+    const fraction=Math.min(1,Math.abs(offset));
+    frame.style.opacity=paused?1:Math.max(.04,1-Math.max(0,fraction-.13)*1.48);
+    frame.style.translate=paused?'none':'0 '+(-offset*12)+'svh';
+    frame.querySelector('.words').style.translate=paused?'none':'0 '+(offset*7)+'svh';
+  });
+  if(active!==act){act=active;updateChapters()}
+}
+let scheduled=false;
+function schedule(){
+  if(!scheduled){
+    requestAnimationFrame(()=>{redraw();scheduled=false});
+    scheduled=true;
+  }
+}
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule);
+document.fonts.ready.then(schedule);
+function goTo(i){
+  chapters[i].scrollIntoView({block:'start',behavior:paused?'instant':'smooth'});
+}
+$('.next').addEventListener('click',()=>goTo((act+1)%3));
+[...links,$('.home')].forEach((link,i)=>link.addEventListener('click',event=>{
+  if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  goTo(i%3);
+}));
+window.addEventListener('pointermove',event=>{
+  if(paused || event.pointerType!=='mouse')return;
+  page.style.setProperty('--x',(event.clientX/innerWidth-.5)*25+'px');
+  page.style.setProperty('--y',(event.clientY/innerHeight-.5)*19+'px');
+},{passive:true});
 initLanguage();
 $('#year').textContent = new Date().getFullYear();
 motion.addEventListener('click',()=>{paused=!paused; updateMotion()});
@@ -81,7 +166,16 @@ for (const [x,y,size] of [[44,22,15],[49,35,21],[52,21,11],[88,19,28],[92,27,13]
   star.style.cssText = 'left:'+x+'%;top:'+y+'%;--size:'+size+'px;--speed:'+(1.1+Math.random()*2.3)+'s;animation-delay:-'+Math.random()*4+'s';
   $('#stars').append(star);
 }
-mascot.addEventListener('click',event=>{
+for(let i=0;i<86;i++){
+  const speck=document.createElement('i');
+  speck.className='dust';
+  const width=1+Math.random()*2.5;
+  speck.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+width+'px;height:'+width+'px;animation-delay:-'+Math.random()*7+'s';
+  $('#stars').append(speck);
+}
+mascots.forEach(mascot=>mascot.addEventListener('click',event=>{
+  const greeting=mascot.querySelector('.greeting');
+  document.querySelectorAll('.greeting').forEach(el=>el.classList.remove('show'));
   clearTimeout(greetingTimer);
   greeting.textContent = words.greetings[step++ % words.greetings.length];
   greeting.classList.add('show');
@@ -99,7 +193,7 @@ mascot.addEventListener('click',event=>{
     mascot.append(star);
     setTimeout(()=>star.remove(),1100);
   }
-});
+}));
 $('.share').addEventListener('click',async()=>{
   const url = new URL(location.protocol==='https:' ? location.href : $('meta[property="og:url"]').content);
   url.search = '';
