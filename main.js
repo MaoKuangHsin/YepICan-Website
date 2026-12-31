@@ -177,7 +177,8 @@ initLanguage();
 trackChapters();
 const planet = $('.planet');
 if(planet.decode) planet.decode().catch(()=>{}); // The img still loads normally on a decode failure.
-$('#year').textContent = new Date().getFullYear();
+const year = $('#year');
+year.textContent = Math.max(Number(year.textContent), new Date().getFullYear());
 motion.addEventListener('click',()=>{paused=!paused; updateMotion()});
 const onMotionChange = e=>{paused=e.matches; updateMotion()};
 if(reduced.addEventListener) reduced.addEventListener("change",onMotionChange);
